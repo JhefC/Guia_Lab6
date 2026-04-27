@@ -2,21 +2,29 @@
 
 class Programa
 {
-    static int LIMITE_TEMPERATURA = 50;
+    static int LIMITE_GLOBAL = 80;
 
-    static void MostrarEstado(double temp)
+    static void MostrarEncabezado()
     {
-        if (temp > LIMITE_TEMPERATURA)
-            Console.WriteLine("ALERTA: Temperatura alta");
-        else
-            Console.WriteLine("Estado normal");
+        Console.WriteLine("==== SISTEMA INDUSTRIAL ====");
+    }
+
+    static bool EvaluarTemperatura(double temp)
+    {
+        if (temp > LIMITE_GLOBAL)
+            return true;
+        return false;
     }
 
     static void Main()
     {
+        MostrarEncabezado();
         Console.Write("Ingrese temperatura: ");
-        double temperatura = double.Parse(Console.ReadLine());
+        double temp = double.Parse(Console.ReadLine());
 
-        MostrarEstado(temperatura);
+        if (EvaluarTemperatura(temp))
+            Console.WriteLine("ALERTA");
+        else
+            Console.WriteLine("NORMAL");
     }
 }
